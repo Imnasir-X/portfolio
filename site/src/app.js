@@ -69,6 +69,22 @@ function choose(i) {
 $('#options').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) choose(+b.dataset.o); });
 $('#next-q').addEventListener('click', () => { qn = (qn + 1) % quiz.length; ask(); });
 
+/* ---- The Age of GenZ: ask a story a question. A short true story with ready made answers, same rule as the site: only what the text says. ---- */
+const asked = [
+  ['When did it come out?', 0, 'On 18 December 2026.'],
+  ['What else does it need?', 2, 'Nothing.'],
+  ['Who uses it?', null, ''],
+];
+$('#ask-row').innerHTML = asked.map(([q], i) => `<button type="button" data-ask="${i}" aria-pressed="false">${q}</button>`).join('');
+$('#ask-row').addEventListener('click', e => {
+  const b = e.target.closest('[data-ask]'); if (!b) return;
+  const [, line, answer] = asked[+b.dataset.ask], lines = document.querySelectorAll('#story span');
+  lines.forEach((s, i) => s.classList.toggle('used', i === line));
+  for (const x of document.querySelectorAll('[data-ask]')) x.setAttribute('aria-pressed', x === b);
+  $('#ask-out').innerHTML = line == null ? '<b>The story doesn\'t say.</b> So neither does the answer.' : `<b>${answer}</b> The line it came from is marked.`;
+  wall.news?.(line != null);
+});
+
 /* ---- Kormoo: a piece rate pay slip ---- */
 const pay = { pieces: 900, rate: 12 }, most = { pieces: [50, 2000], rate: [1, 40] };
 function slip() {

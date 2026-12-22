@@ -40,6 +40,7 @@ for (const { name, ...size } of sizes) for (const reducedMotion of ['no-preferen
   await click('[data-pick="0"]'); expect(/Dead end/.test(await text('#agent-out')), `${label}: the left button should be the dead end`);
   await click('[data-o="2"]'); expect(/3\.9/.test(await text('#school-out')), `${label}: the friction question should accept গ`);
   await click('[data-step="pieces,50"]'); expect(/১১,৪০০/.test(await text('#pay')), `${label}: 950 pieces at 12 taka should be ১১,৪০০`);
+  await click('[data-ask="2"]'); expect(/doesn't say/.test(await text('#ask-out')), `${label}: the story should not answer what it doesn't say`);
   await page.fill('#amount', '12500'); expect(/বারো হাজার পাঁচ শত টাকা মাত্র/.test(await text('#answer')), `${label}: 12500 should be written out`);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: sideways overflow`);
   await page.close();

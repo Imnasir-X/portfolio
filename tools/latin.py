@@ -6,7 +6,7 @@ gs=f.getGlyphSet(); o=f.getGlyphOrder(); upm=f['head'].unitsPerEm
 font=hb.Font(hb.Face(hb.Blob.from_file_path('ecz800.ttf')))
 from fontTools.pens.transformPen import TransformPen
 out={}
-for t in ['Nasir Khan','bangla-kit','More work','Research & essays','Write to me','agent-base','Sikkha Arena','Kormoo','About me']:
+for t in ['Nasir Khan','bangla-kit','More work','Research & essays','Write to me','agent-base','Sikkha Arena','Kormoo','About me','The Age of GenZ']:
     b=hb.Buffer(); b.add_str(t); b.guess_segment_properties(); hb.shape(font,b,{})
     P=pathops.Path(); pen=P.getPen(glyphSet=gs); x=0
     for i,p in zip(b.glyph_infos,b.glyph_positions):

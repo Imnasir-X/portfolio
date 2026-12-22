@@ -15,6 +15,7 @@ const PAINT = {
   agent:   { wall: 0xe6cd62, dado: 0x1b2c74, letter: 0x2a4fe0, edge: 0x14246a, latin: 0x7c2413, name: 'agent-base' },
   school:  { wall: 0xa698cf, dado: 0x1c3a2c, letter: 0xfffbea, edge: 0xb9b09a, latin: 0x39195a, name: 'Sikkha Arena' },
   kormoo:  { wall: 0x4f9c6d, dado: 0x40190a, letter: 0xffb52e, edge: 0x9c5a06, latin: 0x0c331f, name: 'Kormoo' },
+  news:    { wall: 0xb14a68, dado: 0x1b2a33, letter: 0xfff6e2, edge: 0xc9a98a, latin: 0x3d0a20, name: 'The Age of GenZ' },
   writing: { wall: 0x7396cf, dado: 0x4a2413, letter: 0xffffff, edge: 0xcccccc, latin: 0x1f2f66, name: 'Research & essays' },
   more:    { wall: 0xe29f28, dado: 0x0e4438, letter: 0xcf2c1a, edge: 0x7d160d, latin: 0x5a2a0c, name: 'More work' },
   about:   { wall: 0xcdbf9a, dado: 0x12343b, letter: 0xd0341a, edge: 0x7c170b, latin: 0x14414a, name: 'About me' },
@@ -218,7 +219,7 @@ export function start({ hear, wall: bus, pick, choose }) {
       if (kitWords) say(kitWords, true);
     }
     // one word each
-    for (const [id, words] of [['more', ['আরও']], ['about', ['আমি']], ['contact', ['কথা', 'হোক']]]) {
+    for (const [id, words] of [['news', ['খবর']], ['more', ['আরও']], ['about', ['আমি']], ['contact', ['কথা', 'হোক']]]) {
       const s = sections.find(q => q.id === id); if (!s) continue; s.beads?.forEach(drop);
       const em = words.reduce((n, w) => n + letters.w[w][0] * .001, (words.length - 1) * .26), size = Math.min(small ? 160 : 330, (s.latinTop - roof) / .95, (vw - pad * 2 - (id === 'about' && small ? photoSize(s, pad)[0] + 16 : 0)) / em, id === 'about' ? (roof - 62) / .32 : 1e4);
       let x = 0; const row = words.map(w => { const r = [w, x]; x += letters.w[w][0] * .001 * size + .26 * size; return r; });
@@ -273,6 +274,7 @@ export function start({ hear, wall: bus, pick, choose }) {
     rehang(s, [agentPick == null ? [['জমা', 0], ['জমা', (em + gap) * s.size]] : [['জমা', (em + gap) * s.size]]], s.size, [main], left, { still });
     s.beads.forEach(b => { b.group = b.tx > left + em * s.size ? 1 : 0; });
   }
+  bus.news = found => { const s = sections.find(q => q.id === 'news'); if (!s?.beads) return; s.beads.forEach((b, i) => { b.av += found ? -4 - i : 2.2 * (i % 2 ? 1 : -1); if (found) pluck(main, b.x, -14); }); wake(); };
   let out = new Set();
   bus.letters = (g, still) => { out = g; const s = sections.find(q => q.id === 'school'); if (!s?.size) return;
     const span = vw - s.pad * 2 - .62 * s.size, row = ['ক', 'খ', 'গ', 'ঘ'].map((w, i) => [w, span * (small ? i / 3 : .19 + .27 * i), i]).filter(r => !g.has(r[2]));

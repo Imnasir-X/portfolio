@@ -19,6 +19,7 @@ Latin letters stand on a line. Bangla letters hang from one. This site is one lo
 - **agent-base:** two buttons with the same word, one a dead end. It's a real page from the test set.
 - **Sikkha Arena:** a draft physics question. Wrong letters fall off.
 - **Kormoo:** change the pieces or the rate and the pay flips over.
+- **The Age of GenZ:** ask a short story a question. It answers only from its own text.
 - **The sun:** the light follows the real sun over Dhaka. A slider moves it and a lamp comes on at night.
 
 ## How it's built
