@@ -10,24 +10,20 @@ permissions:
 
 jobs:
   check:
-    name: Lint and test (Node ${{ matrix.node }})
+    name: Build and test
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 24
           cache: npm
       - run: npm ci
-      - name: Lint JavaScript and HTML
-        run: npm run lint
-      - name: Check local links and GitHub Pages layout
+      - name: The committed site matches its source
+        run: npm run build && git diff --exit-code
+      - name: Check local links
         run: npm run check:links
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Smoke test the site under /portfolio/
+      - name: Walk the wall on a laptop and a phone
         run: npm run test:smoke

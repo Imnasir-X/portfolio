@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nasir Khan, AI engineer</title>
+<meta name="description" content="Nasir Khan is an AI engineer in Dhaka. He builds tools, evals and agents that work in Bangla.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#74200f">
+<link rel="canonical" href="https://nasir-khan-portfolio-cyan.vercel.app/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nasir-khan-portfolio-cyan.vercel.app/">
+<meta property="og:title" content="Nasir Khan, AI engineer">
+<meta property="og:description" content="I build tools, evals and agents that work in Bangla.">
+<meta property="og:image" content="https://nasir-khan-portfolio-cyan.vercel.app/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nasir Khan's name in orange Bangla letters, hanging from a wire on a painted wall">
+<meta name="twitter:card" content="summary_large_image">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!/[?&]flat/.test(location.search)&&window.WebGL2RenderingContext)document.documentElement.classList.add("walk")</script>
+<link rel="preload" href="assets/eczar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<canvas id="wall" aria-hidden="true"></canvas>
+<header>
+  <div class="band">
+    <a href="#home" class="nk" aria-label="Nasir Khan, start of the wall">নাসির</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="assets/nasir-khan-resume.pdf">Résumé</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <nav class="map" aria-label="Map of the wall"></nav>
+</header>
+<main id="track">
+  <section id="home" data-stop data-name="Start" aria-labelledby="h-home">
+    <div class="hang" data-flat="নাসির খান" aria-hidden="true"></div>
+    <h1 id="h-home" class="painted">Nasir Khan</h1>
+    <div class="dado">
+      <p class="lead">I'm an AI engineer in Dhaka. I build tools, evals and agents that work in Bangla.</p>
+      <div class="side">
+        <p>Latin letters stand on a line. Bangla letters hang from one. Most AI was built for the first kind.</p>
+        <p class="hint"><span class="mouse">Pull a letter. Scroll to walk along the wall.</span><span class="touch">Pull a letter. Swipe up to walk along the wall.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" data-stop data-name="bangla-kit" aria-labelledby="h-kit">
+    <div class="hang" data-flat="" id="flat-taka" aria-hidden="true"></div>
+    <h2 id="h-kit" class="painted">bangla-kit</h2>
+    <div class="dado">
+      <div class="say">
+        <p class="lead">AI assistants guess at Bangla numbers. I wrote this so they can look them up.</p>
+        <p>An npm library with no dependencies, plus an MCP server that gives an assistant 30 tools for Bangla numbers, taka, dates and forms.</p>
+        <p class="links"><a href="https://imnasir-x.github.io/bangla-kit/">Playground</a><a href="https://github.com/Imnasir-X/bangla-kit">Code</a><a href="https://www.npmjs.com/package/bangla-kit">npm</a></p>
+      </div>
+      <form class="try" onsubmit="return false">
+        <label for="amount">Type an amount in taka</label>
+        <div class="amount"><span aria-hidden="true">৳</span><input id="amount" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="12" value="1250000" aria-describedby="amount-note"><button type="button" id="other">Another</button></div>
+        <dl class="call">
+          <dt>The assistant calls</dt><dd><code id="call">to_taka { "amount": "1250000" }</code></dd>
+          <dt>It gets back</dt><dd id="answer" lang="bn" aria-live="polite">বারো লক্ষ পঞ্চাশ হাজার টাকা মাত্র</dd>
+        </dl>
+        <p id="amount-note" class="note">The words on the wires come from the published library, running on this page.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="agent" data-stop data-name="agent-base" aria-labelledby="h-agent">
+    <div class="hang" id="flat-agent" aria-hidden="true"></div>
+    <h2 id="h-agent" class="painted">agent-base</h2>
+    <div class="dado">
+      <div class="say">
+        <p class="lead">Two buttons say the same word. One is a dead end. Pick one.</p>
+        <p>This is a real test page from agent-base, my harness for AI agents that click through web pages. It has 28 tasks and logs every step.</p>
+        <p class="links"><a href="https://github.com/Imnasir-X/agent-base">Code</a><a href="https://github.com/Imnasir-X/agent-base/blob/main/BASELINE.md">All results</a></p>
+      </div>
+      <div class="try">
+        <p class="ask">The task given to the agent: <b>Click <span lang="bn">জমা</span></b></p>
+        <div class="row" id="agent-row"><button type="button" data-pick="0">Left <span lang="bn">জমা</span></button><button type="button" data-pick="1">Right <span lang="bn">জমা</span></button><button type="button" class="quiet" id="again" hidden>Hang them again</button></div>
+        <p id="agent-out" class="out" aria-live="polite">Nothing on the page says which one works.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="school" data-stop data-name="Sikkha Arena" aria-labelledby="h-school">
+    <div class="hang" data-flat="ক খ গ ঘ" aria-hidden="true"></div>
+    <h2 id="h-school" class="painted">Sikkha Arena</h2>
+    <div class="dado">
+      <div class="say">
+        <p class="lead">Can a model pass a Class 10 physics exam in Bangla? <span>I'm building the test.</span></p>
+        <p>Before it answers, a model can look up the syllabus through nctb-mcp, my server for the national curriculum. Then you can see if looking it up helps.</p>
+        <p class="note">Draft questions, not yet checked by a teacher. No model has a score yet.</p>
+        <p class="links"><a href="https://github.com/Imnasir-X/Sikkha_Arena">Sikkha Arena</a><a href="https://github.com/Imnasir-X/nctb-mcp">nctb-mcp</a></p>
+      </div>
+      <div class="try">
+        <p class="ask" lang="bn" id="q"></p>
+        <p class="note" id="q-en"></p>
+        <div class="options" id="options"></div>
+        <p class="out" id="school-out" aria-live="polite"></p>
+        <button type="button" class="quiet" id="next-q">Another question</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="kormoo" data-stop data-name="Kormoo" aria-labelledby="h-kormoo">
+    <div class="hang" id="flat-pay" aria-hidden="true"></div>
+    <h2 id="h-kormoo" class="painted">Kormoo</h2>
+    <div class="dado">
+      <div class="say">
+        <p class="lead">Small garment factories in Bangladesh pay by the piece. Kormoo does that sum on a phone.</p>
+        <p>I'm the founder and I build it: attendance, piece rate pay, orders, costs and what buyers still owe. It hasn't launched yet.</p>
+        <p class="links"><a href="https://kormoo.com">kormoo.com</a></p>
+      </div>
+      <div class="try pay">
+        <div class="step"><span id="l-p">Pieces sewn</span><button type="button" data-step="pieces,-50" aria-label="50 fewer pieces">&minus;</button><output id="pieces" lang="bn">৯০০</output><button type="button" data-step="pieces,50" aria-label="50 more pieces">+</button></div>
+        <div class="step"><span id="l-r">Taka per piece</span><button type="button" data-step="rate,-1" aria-label="One taka less per piece">&minus;</button><output id="rate" lang="bn">১২</output><button type="button" data-step="rate,1" aria-label="One taka more per piece">+</button></div>
+        <p class="out"><span class="tiny">This worker gets</span> <b id="pay" lang="bn"></b><span id="pay-words" lang="bn" aria-live="polite"></span></p>
+        <p class="note">Sample numbers, not a real worker.</p>
+      </div>
+    </div>
+  </section>
+
+<!--writing-->
+
+  <section id="more" data-stop data-name="More work" aria-labelledby="h-more">
+    <div class="hang" data-flat="আরও" aria-hidden="true"></div>
+    <h2 id="h-more" class="painted">More work</h2>
+    <div class="dado wide">
+      <ul class="more">
+        <li><a href="https://github.com/Imnasir-X/content-ops-harness">Content Ops Agent</a> <span>Reads the day's Excel sheet, does the admin panel work in Chrome, then writes the result and a screenshot back. Tested on a simulated panel.</span></li>
+        <li><a href="https://github.com/Imnasir-X/ageofgenz_frontend">The Age of GenZ</a> <span>A news site I built and launched. AI helps draft and a person approves each story.</span></li>
+        <li><b>Sujog.ai</b> <span>Hiring agents that find matches and propose the next step. People approve it. Private code, still in development.</span></li>
+        <li><a href="https://github.com/Imnasir-X/10ms-notice-board">Notice 101</a> <span>A one screen notice board in Flutter, made for a 10 Minute School take home.</span></li>
+        <li><a href="https://github.com/Imnasir-X/pathshala-assignment-system">Pathshala</a> <span>Assignments and grading for schools, in ASP.NET Core and Next.js.</span></li>
+        <li><a href="https://github.com/Imnasir-X/zephra-dynamic-landing">Zephra landing</a> <span>Matches a landing page to what the visitor searched for. No AI, no backend.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" data-stop data-name="About me" aria-labelledby="h-about">
+    <div class="hang" data-flat="আমি" aria-hidden="true"></div>
+    <h2 id="h-about" class="painted">About me</h2>
+    <div class="dado">
+      <img class="photo" src="assets/nasir.webp" width="800" height="800" loading="lazy" alt="Nasir Khan, resting his head on one hand, in a dark sweater">
+      <p class="lead">I'm Nasir. I studied Information and Communications Engineering at East West University in Dhaka and finished in 2025.</p>
+      <div class="side">
+        <p>In 2026 I interned at 10 Minute School, where I moved HSC course content and wrote the scripts that tracked it.</p>
+        <p>I learn by shipping. Most of what I ship is for people who read, count and get paid in Bangla.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-stop data-name="Contact" aria-labelledby="h-con">
+    <div class="hang" data-flat="কথা হোক" aria-hidden="true"></div>
+    <h2 id="h-con" class="painted">Write to me</h2>
+    <div class="dado">
+      <p class="lead"><a href="mailto:nasirkhan496088@gmail.com">nasirkhan496088<wbr>@gmail.com</a></p>
+      <div class="side">
+        <p>Open to AI and software roles.</p>
+        <p class="links"><a href="https://www.linkedin.com/in/imnasir33">LinkedIn</a><a href="https://github.com/Imnasir-X">GitHub</a><a href="assets/nasir-khan-resume.pdf">Résumé</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="sun">
+  <label for="sun"><b id="clock">Dhaka</b> <span id="sunword"></span></label>
+  <input id="sun" type="range" min="0" max="1439" step="1" aria-label="Move the sun over Dhaka">
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

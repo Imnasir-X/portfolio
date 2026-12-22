@@ -16,3 +16,9 @@ playwright-report/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local preview build
+preview/
+
+# Font files made by tools/
+*.ttf
